@@ -54,6 +54,17 @@ A background launch has no UI, so the app records every app-delegate callback an
 - The main screen lists the entries grouped by process (pid), newest first. A section headed **"pid N — launched in background"** is this issue. **Clear log** empties the list.
 - [`MemoryMonitor.swift`](LiveActivityLaunchDemo/MemoryMonitor.swift) shows the app's memory footprint, the memory still available to it, and the system memory-pressure level. **Fill memory until iOS kills the app** keeps allocating memory until iOS terminates the app (jetsam), so the app ends up killed by the system rather than by the user.
 
+## Tested on
+
+| | Version |
+|---|---|
+| Device | iPhone 15, iOS 26.6 (23G71) |
+| Simulator | iPhone 16e, iOS 26.0 (23A343) |
+| Xcode | 26.0.1 (17A400) |
+| macOS | 26.6.2 (25G83) |
+
+Requirements: Xcode 16 or newer, iOS 16.2 or newer, and a signing team for both targets when running on a device. No packages or other setup.
+
 ## Reproduce on an iPhone
 
 1. Open `LiveActivityLaunchDemo.xcodeproj`, set your team for both targets, and run the `LiveActivityLaunchDemo` scheme on the device.
@@ -80,7 +91,7 @@ Don't use the memory-fill button on the simulator: simulator apps have no memory
 
 ## Captured logs
 
-**iPhone 15, iOS 26.** The app was killed by iOS for memory, and then relaunched by `liveactivitiesd` at the activity's end:
+**iPhone 15, iOS 26.6.** The app was killed by iOS for memory, and then relaunched by `liveactivitiesd` at the activity's end:
 
 ```
 16:17:54.075 SpringBoard  [app<com.example.LiveActivityLaunchDemo>:5917] Process exited: <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:jetsam(1) code:per-process-limit(7)>>.
